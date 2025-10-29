@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Historial - Estacionamiento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Historial de salidas</h1>
+    <p class="small">Listado de vehículos salidos y suma total cobrada.</p>
+
+    <table id="historyTable">
+      <thead>
+        <tr><th>Patente</th><th>Tipo</th><th>Entrada</th><th>Salida</th><th>Tiempo</th><th>Tarifa</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Total cobrado: <span id="totalSum">0.00</span></h3>
+
+    <div style="margin-top:12px;">
+      <a href="index.html">← Volver al registro</a>
+    </div>
+  </div>
+  <script src="history.js"></script>
+</body>
+</html>

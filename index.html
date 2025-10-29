@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Estacionamiento - Registro por Patente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Estacionamiento</h1>
+
+    <div class="controls">
+      <div class="entry-form">
+        <input id="plateInput" placeholder="Patente completa (ABC123) o solo los 3 números (123)" />
+
+        <label class="type-inline">
+          Tipo:
+          <select id="vehicleType">
+            <option value="auto">Auto</option>
+            <option value="camioneta">Camioneta</option>
+            <option value="moto">Moto</option>
+            <option value="bici">Bici</option>
+          </select>
+        </label>
+
+        <button id="enterBtn">Registrar Entrada</button>
+      </div>
+
+      <!-- Precio / hora input removed — gestión via panel admin -->
+      <!-- Buscador de patentes (filtrado en vivo) -->
+      <div style="width:100%; display:flex; justify-content:center; margin-top:8px;">
+        <input id="searchInput" placeholder="Buscar patente (ej. 123 o ABC)" />
+      </div>
+      <!-- Caja / Empleado -->
+      <div style="width:100%; display:flex; justify-content:center; gap:8px; margin-top:12px; align-items:center;">
+        <input id="employeeInput" placeholder="Nombre empleado" style="padding:8px;border:1px solid #ddd;border-radius:4px;" />
+        <button id="openCajaBtn" class="action-btn" style="background:#28a745;color:#fff;">Abrir caja</button>
+        <button id="closeCajaBtn" class="action-btn" style="background:#ffc107;color:#000;">Cerrar parcial</button>
+        <button id="closeTotalBtn" class="action-btn" style="background:#dc3545;color:#fff;">Cierre total</button>
+      </div>
+      <div id="activeCajaInfo" style="text-align:center;margin-top:8px;color:#333;font-weight:600;"></div>
+    </div>
+  <div id="message" aria-live="polite" style="margin-top:8px;color:#0a58ca;"></div>
+
+    <!-- Admin panel -->
+    <div style="margin-top:12px;">
+      <button id="adminToggle" class="action-btn" style="background:#28a745;color:#fff;">Mostrar admin</button>
+    </div>
+
+    <div id="adminPanel" style="display:none; margin-top:12px; padding:12px; border:1px dashed #ccc; border-radius:6px; background:#fafafa;">
+      <h3>Administración de precios</h3>
+      <p class="small">Modificar precio por hora para cada tipo. Guardado en localStorage.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <label>Auto: <input id="price_auto" type="number" min="0" step="0.01"></label>
+        <label>Camioneta: <input id="price_camioneta" type="number" min="0" step="0.01"></label>
+        <label>Moto: <input id="price_moto" type="number" min="0" step="0.01"></label>
+        <label>Bici: <input id="price_bici" type="number" min="0" step="0.01"></label>
+        <button id="savePrices" class="action-btn" style="background:#0069d9;color:#fff;">Guardar precios</button>
+        <button id="resetPrices" class="action-btn" style="background:#6c757d;color:#fff;">Restablecer por defecto</button>
+      </div>
+    </div>
+
+    <h2>Vehículos dentro</h2>
+    <table id="entriesTable">
+      <thead>
+        <tr><th>Patente</th><th>Tipo</th><th>Entrada</th><th>Tiempo</th><th>Cargo</th><th>Acción</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div style="margin-top:16px; text-align:center;">
+      <a href="history.html" class="action-btn" style="background:#17a2b8;color:#fff; text-decoration:none; padding:8px 12px; border-radius:4px;">Ver historial de salidas</a>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+  <!-- jsPDF for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
